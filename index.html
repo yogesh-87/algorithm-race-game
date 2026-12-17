@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithm Race</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Algorithm Race</h1>
+      <p>Put each algorithm’s steps in the right order before the bot crosses the line.</p>
+      <div class="flag"></div>
+    </div>
+    <div class="tools">
+      <select id="level" aria-label="Difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button id="sound">Sound on</button>
+    </div>
+  </header>
+
+  <section class="stats">
+    <div>Score<b id="score">0</b></div>
+    <div>Best<b id="best">0</b></div>
+    <div>Round<b id="round">0/5</b></div>
+    <div>Lives<b id="lives"></b></div>
+    <div>Streak<b id="streak">0</b></div>
+  </section>
+
+  <section class="panel track">
+    <span>You</span><div class="lane"><i id="youBar"></i></div><small id="youText">0%</small>
+    <span>Bot</span><div class="lane"><i id="botBar"></i></div><small id="botText">0s</small>
+  </section>
+
+  <section class="panel">
+    <h2 id="name">Press Start to begin</h2>
+    <p id="desc">Your algorithms will appear here.</p>
+    <ol id="steps"></ol>
+    <div class="controls">
+      <button id="check" class="primary">Check order</button>
+      <button id="hint">Hint</button>
+      <button id="pause">Pause</button>
+      <button id="restart">Restart</button>
+      <button id="reset">Reset</button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <p class="help">Click two steps to swap them, or drag a step onto another. Keys: <kbd>Enter</kbd> check, <kbd>H</kbd> hint, <kbd>P</kbd> pause.</p>
+  </section>
+</main>
+
+<div id="overlay"><div id="card"></div></div>
+<div id="count"></div>
+<script src="script.js"></script>
+</body>
+</html>
